@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Witz Generator</title>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            padding: 50px;
+            position: relative;
+        }
+
+        .elephant-speech {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            margin-bottom: 20px;
+            min-height: 100px;
+        }
+
+        .elephant {
+            font-size: 60px; /* Größere Schrift für den Elefanten */
+            animation: float 3s ease-in-out infinite;
+            margin-right: 20px;
+        }
+
+        .joke-text {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            flex-grow: 1;
+        }
+
+        .generate-button {
+            background: #0073e6;
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .generate-button:hover {
+            background: #005bb5;
+        }
+
+        .generate-button:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes float {
+            0% { transform: translatey(0); }
+            50% { transform: translatey(-15px); }
+            100% { transform: translatey(0); }
+        }
+
+        .flower {
+            position: absolute;
+            background: #ff69b4; /* Pink */
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: moveFlowers 3s ease-in-out infinite;
+        }
+
+        .flower:nth-child(2n) {
+            background: #ffa07a; /* Light coral */
+        }
+
+        .flower:nth-child(3n) {
+            background: #add8e6; /* Light blue */
+        }
+
+        .flower:nth-child(4n) {
+            background: #98fb98; /* Pale green */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="elephant-speech">
+            <div class="elephant">🐘</div>
+            <div id="joke" class="joke-text">Klicke auf „Witz generieren“!</div>
+        </div>
+        <button id="generate-joke" class="generate-button">Witz generieren</button>
+    </div>
+    
+    <script>
+        const jokes = [
+            "Warum können Elefanten nicht Fliegen? Weil sie zu schwer sind!",
+            "Was macht ein Keks unter einem Baum? Krümel!",
+            "Warum gehen Pilze gern in die Schule? Weil sie dort die besten Ausbilder haben!",
+            "Wie nennt man einen Bumerang, der nicht zurückkommt? Ein Stock!",
+            "Was ist orange und läuft den Berg hoch? Eine schüchterne Karotte!"
+        ];
+
+        document.getElementById('generate-joke').addEventListener('click', function() {
+            const randomIndex = Math.floor(Math.random() * jokes.length);
+            document.getElementById('joke').innerText = jokes[randomIndex];
+        });
+
+        // Funktion zum Erstellen bewegender Blumen
+        function createFlowers() {
+            for (let i = 0; i < 20; i++) { // 20 Blumen
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                flower.style.left = `${Math.random() * 100}vw`;
+                flower.style.top = `${Math.random() * 100}vh`;
+                document.body.appendChild(flower);
+                flower.style.animationDelay = `${Math.random() * 5}s`;
+            }
+        }
+
+        createFlowers();
+    </script>
+</body>
+</html>
